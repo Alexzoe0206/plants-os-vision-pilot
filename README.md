@@ -45,9 +45,21 @@ Throughput 268.6 img/s on 2 CPU cores (14.5 min). PlantVillage is lab imagery; t
 
 Fault tolerance (`results/fault_tolerance/`): an interrupted-then-resumed run, a 2-process DDP run interrupted and resumed, and a queue job that crashes (exit 3) and is automatically re-queued all finish with final weights **bit-identical** to the uninterrupted run (CPU, deterministic algorithms).
 
-## GPU run
+## GPU run (Kaggle, 2 × NVIDIA Tesla T4, 2026-12-13)
 
-`kaggle/plants_os_gpu_run.ipynb` rebuilds the split from public sources, checks it row-by-row against `data/manifest.jsonl.gz`, and runs the same trainer on GPU (single GPU, all GPUs with DDP, and the queue crash/resume test), sampling `nvidia-smi` every 5 s. Results are added to `results/gpu/` when the run completes.
+Public notebook with outputs: https://www.kaggle.com/code/forevergreenbio/plants-os-gpu-verification-run · numbers: `results/gpu/gpu_run_summary.json`
+
+The notebook re-downloaded the 54,305 source images at the pinned commit, rebuilt the split with `src/prepare_full.py` and matched `data/manifest.jsonl.gz` row-for-row (split + path + file SHA-256: 40,483 / 40,483 identical). Same trainer and hyper-parameters as the CPU baseline, 8 epochs, test split evaluated once:
+
+| Run | Devices | Wall time | Images/s | GPU-hours | Test accuracy | Test macro-F1 |
+|---|---|---:|---:|---:|---:|---:|
+| CPU baseline | 2 CPU cores | 14.5 min | 269 | 0 | 98.80 % | 0.9838 |
+| A — single GPU | 1 × T4 | 6.9 min | 566 | 0.1145 | 98.64 % | 0.9816 |
+| B — DDP (`torchrun`, NCCL) | 2 × T4 | 3.6 min | 1,073 | 0.1209 | 98.74 % | 0.9824 |
+
+DDP gives 1.89× the single-GPU throughput. Run C: the job queue placed two jobs on GPU 0 and GPU 1; the job on GPU 1 crashed on purpose at step 300 (exit 3), was re-queued automatically with `--resume`, and finished with the same validation result as the uninterrupted reference (accuracy 0.9617, macro-F1 0.9425). `nvidia-smi` sampled every 5 s: GPU 0 mean utilisation 82.5 %, GPU 1 39.0 % (GPU 1 is idle during single-GPU runs). Whole session: 0.326 GPU-hours in the ledger.
+
+For this small CNN the bottleneck on T4 is CPU-side augmentation, not GPU compute; the vision-language-model work moves augmentation to the GPU and uses multi-worker loading.
 
 ## Planned work
 
@@ -62,4 +74,4 @@ Hughes, D. P. & Salathé, M. (2015). *An open access repository of images on pla
 
 ---
 
-**中文摘要**：永綠生物科技（1% 植物關鍵）Plants OS 公開的研究工具。內容包含 PlantVillage 葉片群組分割（40,483 張，三組之間零洩漏），可中斷續跑、可多卡分散式的訓練程式，自動工作佇列，以及 GPU 小時估算。CPU 基準的凍結測試結果為 Accuracy 98.80%、Macro-F1 0.9838。GPU 實跑結果會更新到 `results/gpu/`。程式採 MIT 授權；資料與以 PlantVillage 訓練的成果採 CC BY-SA 3.0。本專案程式在 AI 協助下開發，所有數字皆由 `results/` 內的結果檔產生。
+**中文摘要**：永綠生物科技（1% 植物關鍵）Plants OS 公開的研究工具。內容包含 PlantVillage 葉片群組分割（40,483 張，三組之間零洩漏），可中斷續跑、可多卡分散式的訓練程式，自動工作佇列，以及 GPU 小時估算。CPU 基準的凍結測試結果為 Accuracy 98.80%、Macro-F1 0.9838。在 Kaggle 2 張 Tesla T4 上實跑：單卡測試 Accuracy 98.64%，雙卡 DDP 98.74%，吞吐為單卡的 1.89 倍；排程器在 GPU 上模擬當機後自動續跑完成。程式採 MIT 授權；資料與以 PlantVillage 訓練的成果採 CC BY-SA 3.0。本專案程式在 AI 協助下開發，所有數字皆由 `results/` 內的結果檔產生。

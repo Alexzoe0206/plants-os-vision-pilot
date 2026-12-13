@@ -1,0 +1,24 @@
+{
+ "source": "Kaggle notebook https://www.kaggle.com/code/forevergreenbio/plants-os-gpu-verification-run (interactive session, transcribed from cell output)",
+ "env": {"python": "3.13.16", "torch": "2.11.0+cu130", "cuda": "13.0", "gpu_count": 2, "gpus": ["Tesla T4", "Tesla T4"], "bf16_supported": true, "started_utc": "2026-12-13T05:45:52Z"},
+ "reproducibility": {"identical_split_path_filehash_rows": true, "rows_rebuilt": 40483, "rows_published": 40483,
+   "splits": {"train": 29253, "val": 3345, "test": 7885},
+   "overlap_checks": {"train_val": {"leaf_overlap": 0, "file_hash_overlap": 0, "pixel_hash_overlap": 0}, "train_test": {"leaf_overlap": 0, "file_hash_overlap": 0, "pixel_hash_overlap": 0}, "val_test": {"leaf_overlap": 0, "file_hash_overlap": 0, "pixel_hash_overlap": 0}}},
+ "runA_single_gpu": {"world_size": 1, "device_name": "Tesla T4", "amp_dtype": "torch.bfloat16", "wall_seconds": 412.24, "images_per_second": 566.4, "gpu_hours": 0.1145,
+   "best_val": {"n": 3345, "accuracy": 0.985949177877429, "macro_f1": 0.9773274842299643, "epoch": 8, "step": 1824},
+   "test_once_with_best_val_weights": {"n": 7885, "accuracy": 0.986429930247305, "macro_f1": 0.981576322247885}},
+ "runB_ddp": {"world_size": 2, "device_name": "Tesla T4", "amp_dtype": "torch.bfloat16", "wall_seconds": 217.62, "images_per_second": 1072.9, "gpu_hours": 0.1209,
+   "best_val": {"n": 3345, "accuracy": 0.9862481315396113, "macro_f1": 0.9793394846271515, "epoch": 8, "step": 1824},
+   "test_once_with_best_val_weights": {"n": 7885, "accuracy": 0.9874445149017121, "macro_f1": 0.9824091528376272}},
+ "runC_queue": {"ledger": [
+   {"job": "b_crash_resume", "returncode": 3, "gpus_allocated": 1, "wall_seconds": 72.1, "gpu_hours_allocated": 0.02, "devices": [1], "attempt": 1, "resumed": false, "ended_unix": 1797141571},
+   {"job": "a_reference", "returncode": 0, "gpus_allocated": 1, "wall_seconds": 158.2, "gpu_hours_allocated": 0.0439, "devices": [0], "attempt": 1, "resumed": false, "ended_unix": 1797141658},
+   {"job": "b_crash_resume", "returncode": 0, "gpus_allocated": 1, "wall_seconds": 96.1, "gpu_hours_allocated": 0.0267, "devices": [1], "attempt": 2, "resumed": true, "ended_unix": 1797141670}],
+   "reference_best_val": {"n": 3345, "accuracy": 0.9617339312406576, "macro_f1": 0.942472425213862, "epoch": 3, "step": 684},
+   "crashed_then_resumed_best_val": {"n": 3345, "accuracy": 0.9617339312406576, "macro_f1": 0.942472425213862, "epoch": 3, "step": 684},
+   "resumed_finished": true},
+ "speedup_vs_cpu_images_per_second": {"cpu": 268.6, "single_gpu": 566.4, "ddp": 1072.9},
+ "total_gpu_hours_this_session": 0.326,
+ "gpu_util": {"0": {"samples": 190, "mean_util": 82.5, "max_util": 100, "max_mem_mib": 785, "busy_samples": 158},
+              "1": {"samples": 190, "mean_util": 39.0, "max_util": 100, "max_mem_mib": 681, "busy_samples": 75}}
+}
