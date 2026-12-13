@@ -61,6 +61,32 @@ DDP gives 1.89× the single-GPU throughput. Run C: the job queue placed two jobs
 
 For this small CNN the bottleneck on T4 is CPU-side augmentation, not GPU compute; the vision-language-model work moves augmentation to the GPU and uses multi-worker loading.
 
+## Vision-language model pilot (Kaggle, 2 × Tesla T4, 2026-12-13)
+
+`vlm/vlm_pilot.py all` runs two jobs in parallel, one per GPU, on the same leaf-grouped split (29 classes):
+
+| | Accuracy | Macro-F1 | Notes |
+|---|---|---|---|
+| Qwen3-VL-2B-Instruct, zero-shot | 12.4% | 0.098 | 580 test images (20 per class), multiple choice, 0 unparsable answers |
+| same model after LoRA (r=16), 1 epoch on 1,160 train images | **72.8%** | **0.715** | 10.7 min on one T4, FP16, loss 1.37 → 0.30 |
+
+Throughput check at 896 × 896 px (the resolution used in the GPU-hour estimate): **1,093 tokens per training sample**
+(estimate assumes 1,200), 578 tokens/s, 6.7 GB peak memory, MFU 11% of T4 FP16 peak with batch size 1 and gradient
+checkpointing (a lower bound, not transferable to H100). Total 0.48 GPU-hours.
+Public notebook with outputs: https://www.kaggle.com/code/forevergreenbio/plants-os-vlm-pilot-qwen3-vl-zero-shot-vs-lora ·
+raw numbers: `results/vlm/vlm_summary.json`. PlantVillage is a controlled-lab dataset; these numbers show the method works,
+not field performance.
+
+## Continuous integration and container image
+
+Every push runs `tests/check_repo.py` (split files identical to the manifest, 29 classes, no leaf or file overlap between
+splits, GPU-hour estimate reproduces, all scripts compile) and, on `main`, builds and pushes a CUDA image:
+
+```
+docker pull ghcr.io/alexzoe0206/plants-os-vision-pilot:latest
+docker run --gpus all --rm ghcr.io/alexzoe0206/plants-os-vision-pilot:latest python3 vlm/vlm_pilot.py all --out /out --cache /cache
+```
+
 ## Planned work
 
 Plants OS will compare rule/retrieval baselines with Qwen3-VL 2B–32B, fine-tune where it helps (full and LoRA), run ablations, distil to a deployable 2B–4B model and quantise it. `src/gpu_estimate.py` gives the GPU-hour budget: 3,566 GPU-hours at 30 % MFU, 4,863 at 22 %.

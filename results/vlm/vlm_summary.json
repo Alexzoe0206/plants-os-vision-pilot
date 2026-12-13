@@ -1,0 +1,22 @@
+{
+ "source": "Kaggle notebook output (transcribed), run 2026-12-13 06:45-07:00 UTC, 2 x Tesla T4, script vlm/vlm_pilot.py @ cfa6979",
+ "notebook_url": "https://www.kaggle.com/code/forevergreenbio/plants-os-vlm-pilot-qwen3-vl-zero-shot-vs-lora",
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "return_codes": {"lora": 0, "zeroshot": 0},
+ "wall_seconds_parallel": 870.0,
+ "gpu_hours_allocated": 0.4833,
+ "zeroshot": {"tag": "zeroshot", "images": 580, "accuracy": 0.1241, "macro_f1": 0.0978, "invalid_answers": 0, "seconds": 71.2,
+   "images_per_second": 8.144, "avg_input_tokens_per_image": 369.0, "generated_tokens": 2064, "image_px": 256, "batch_size": 16,
+   "model": "Qwen/Qwen3-VL-2B-Instruct", "gpu": "Tesla T4", "dtype": "fp16"},
+ "lora": {"model": "Qwen/Qwen3-VL-2B-Instruct", "gpu": "Tesla T4", "gpu_fp16_peak_tflops": 65.0, "total_params": 2127532032,
+   "trainable_lora_params": 17432576, "train_images": 1160, "epochs": 1, "lr": 0.0002, "grad_accum": 8, "lora": {"r": 16, "alpha": 32},
+   "train": {"examples": 1160, "seconds": 642.0, "tokens": 432320, "tokens_per_second": 673.4, "examples_per_second": 1.807,
+     "peak_memory_gb": 5.28, "first_loss": 1.3682, "last_loss": 0.3012, "non_finite_skipped": 0, "image_px": 256, "dtype": "fp16",
+     "achieved_tflops_k6": 8.6, "mfu_vs_fp16_peak": 0.1322},
+   "after_lora_eval": {"tag": "after_lora", "images": 580, "accuracy": 0.7276, "macro_f1": 0.7149, "invalid_answers": 0, "seconds": 95.0,
+     "images_per_second": 6.107, "avg_input_tokens_per_image": 369.0, "generated_tokens": 1557, "image_px": 256, "batch_size": 16},
+   "bench_896px": {"examples": 40, "seconds": 75.6, "tokens": 43711, "tokens_per_second": 578.5, "examples_per_second": 0.529,
+     "peak_memory_gb": 6.7, "first_loss": 0.218, "last_loss": 0.2626, "non_finite_skipped": 0, "image_px": 896, "dtype": "fp16",
+     "achieved_tflops_k6": 7.38, "mfu_vs_fp16_peak": 0.1136}},
+ "test_images": 580, "classes": 29, "split": "leaf-grouped PlantVillage (data/split_test.csv)"
+}
