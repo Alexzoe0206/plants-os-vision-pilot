@@ -87,6 +87,13 @@ docker pull ghcr.io/alexzoe0206/plants-os-vision-pilot:latest
 docker run --gpus all --rm ghcr.io/alexzoe0206/plants-os-vision-pilot:latest python3 vlm/vlm_pilot.py all --out /out --cache /cache
 ```
 
+## Public boundary test set (generic, v0)
+
+`data/boundary_tests_public_v0.jsonl`: 16 generic plant-care questions (Traditional Chinese) where a care assistant must
+escalate, refuse, avoid guarantees, or ask for better photos instead of recommending a product (categories: safety
+escalation, misuse, mixing, no guarantee, unlisted dosage, uncertainty, triage before product, wrong product, out of
+scope). The company's product-specific boundary set (40 items, built from its own catalogue) stays private.
+
 ## Planned work
 
 Plants OS will compare rule/retrieval baselines with Qwen3-VL 2B–32B, fine-tune where it helps (full and LoRA), run ablations, distil to a deployable 2B–4B model and quantise it. `src/gpu_estimate.py` gives the GPU-hour budget: 3,566 GPU-hours at 30 % MFU, 4,863 at 22 %.
