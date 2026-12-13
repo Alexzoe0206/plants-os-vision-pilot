@@ -131,7 +131,7 @@ def evaluate(model, proc, rows, labels, cache, size, bs, tag, out):
     torch.cuda.synchronize(); t0 = time.time()
     for i in range(0, len(rows), bs):
         part = rows[i:i + bs]
-        ims = [image(os.path.join(cache, r['sha256'] + '.jpg'), size) for r in part]
+        ims = [image(r.get('file') or os.path.join(cache, r['sha256'] + '.jpg'), size) for r in part]
         enc = proc(text=[chat(proc, ptxt)] * len(part), images=ims, return_tensors='pt', padding=True).to(model.device)
         with torch.no_grad():
             g = model.generate(**enc, max_new_tokens=4, do_sample=False)
