@@ -1,0 +1,3 @@
+{"job": "b_crashing", "returncode": 3, "gpus_allocated": 1, "wall_seconds": 11.0, "gpu_hours_allocated": 0.0031, "attempt": 1, "resumed": false, "ended_unix": 1797138944}
+{"job": "a_baseline", "returncode": 0, "gpus_allocated": 1, "wall_seconds": 26.0, "gpu_hours_allocated": 0.0072, "attempt": 1, "resumed": false, "ended_unix": 1797138959}
+{"job": "b_crashing", "returncode": 0, "gpus_allocated": 1, "wall_seconds": 18.0, "gpu_hours_allocated": 0.005, "attempt": 2, "resumed": true, "ended_unix": 1797138963}

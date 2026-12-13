@@ -1,0 +1,118 @@
+{
+ "assumptions": {
+  "H100_peak_bf16_dense_flops": 989000000000000.0,
+  "MFU": 0.3,
+  "images": 349227,
+  "samples": 698454,
+  "tokens_per_sample": 1200,
+  "tokens_per_epoch": 838144800
+ },
+ "jobs": [
+  {
+   "wp": "G1",
+   "job": "zero-shot baseline 2B x3 prompts",
+   "gpu_hours": 1.5,
+   "note": "rule/retrieval vs VLM baseline"
+  },
+  {
+   "wp": "G1",
+   "job": "zero-shot baseline 4B x3 prompts",
+   "gpu_hours": 2.3,
+   "note": "rule/retrieval vs VLM baseline"
+  },
+  {
+   "wp": "G1",
+   "job": "zero-shot baseline 8B x3 prompts",
+   "gpu_hours": 4.0,
+   "note": "rule/retrieval vs VLM baseline"
+  },
+  {
+   "wp": "G1",
+   "job": "zero-shot baseline 32B x3 prompts",
+   "gpu_hours": 14.6,
+   "note": "rule/retrieval vs VLM baseline"
+  },
+  {
+   "wp": "G2",
+   "job": "teacher drafts 235B-A22B FP8 on 4 GPUs",
+   "gpu_hours": 207.0,
+   "note": "drafts are reviewed; never used as ground truth unreviewed"
+  },
+  {
+   "wp": "G3",
+   "job": "2B full FT, 2 ep x 3 seeds",
+   "gpu_hours": 90.4,
+   "note": "deployment candidate"
+  },
+  {
+   "wp": "G3",
+   "job": "4B full FT, 2 ep x 3 seeds",
+   "gpu_hours": 165.7,
+   "note": "deployment candidate"
+  },
+  {
+   "wp": "G3",
+   "job": "8B full FT (FSDP), 2 ep x 3 seeds",
+   "gpu_hours": 331.5,
+   "note": "quality reference"
+  },
+  {
+   "wp": "G3",
+   "job": "8B LoRA, 2 ep x 3 seeds",
+   "gpu_hours": 248.6,
+   "note": "PEFT vs full comparison"
+  },
+  {
+   "wp": "G3",
+   "job": "32B LoRA, 1 ep x 2 seeds",
+   "gpu_hours": 315.4,
+   "note": "upper bound / teacher for distillation"
+  },
+  {
+   "wp": "G4",
+   "job": "ablations 8B LoRA 8 arms x 2 seeds x 1 ep",
+   "gpu_hours": 662.9,
+   "note": "each arm answers one hypothesis"
+  },
+  {
+   "wp": "G4",
+   "job": "ablations 2B full 8 arms x 2 seeds x 1 ep",
+   "gpu_hours": 241.1,
+   "note": "checks transfer to deployable size"
+  },
+  {
+   "wp": "G5",
+   "job": "data scaling 2B/4B/8B at 25%+50%, 2 ep x 2 seeds",
+   "gpu_hours": 293.8,
+   "note": "portability decision"
+  },
+  {
+   "wp": "G6",
+   "job": "HP search 2B x30 trials + 8B LoRA x12 trials (10% data, 1 ep)",
+   "gpu_hours": 94.9,
+   "note": "Optuna-style early stopping"
+  },
+  {
+   "wp": "G7",
+   "job": "distillation: 32B teacher pass + 2B student 2 ep x 2",
+   "gpu_hours": 177.5,
+   "note": "deployable student"
+  },
+  {
+   "wp": "G8",
+   "job": "checkpoint eval x45 + INT8/INT4 variants + load tests",
+   "gpu_hours": 120.6,
+   "note": "release gate measurements"
+  }
+ ],
+ "core_gpu_hours": 2972,
+ "rerun_reserve_20pct": 594,
+ "total_estimate": 3566,
+ "sensitivity_total_by_MFU": {
+  "0.35": 3057,
+  "0.3": 3566,
+  "0.25": 4279,
+  "0.22": 4863,
+  "0.2": 5349
+ }
+}

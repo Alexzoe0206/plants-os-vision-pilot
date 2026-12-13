@@ -1,0 +1,36 @@
+{
+  "hf_revision": "9e97599868962bd0079b8db4b7f1efa9185fa1e7",
+  "github_revision": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://huggingface.co/datasets/mohanty/PlantVillage/resolve/9e97599868962bd0079b8db4b7f1efa9185fa1e7/README.md",
+      "bytes": 6471,
+      "sha256": "9fbe34695a3f05583f47345e5174383226ecee9e7af9e21d979307771b2362fb"
+    },
+    {
+      "path": "plant_village.py",
+      "url": "https://huggingface.co/datasets/mohanty/PlantVillage/resolve/9e97599868962bd0079b8db4b7f1efa9185fa1e7/plant_village.py",
+      "bytes": 7949,
+      "sha256": "872c207c874ad96e3a2e470299abf67e82b15c66e23f9e4e5b1ed784c69567d8"
+    },
+    {
+      "path": "leaf_grouping/leaf-map.json",
+      "url": "https://huggingface.co/datasets/mohanty/PlantVillage/resolve/9e97599868962bd0079b8db4b7f1efa9185fa1e7/leaf_grouping/leaf-map.json",
+      "bytes": 2429879,
+      "sha256": "3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b"
+    },
+    {
+      "path": "splits/color_train.txt",
+      "url": "https://huggingface.co/datasets/mohanty/PlantVillage/resolve/9e97599868962bd0079b8db4b7f1efa9185fa1e7/splits/color_train.txt",
+      "bytes": 4151500,
+      "sha256": "c43e0205b321d1c929116f5df1842348ac1e5c4861306e081416785d3c439dbd"
+    },
+    {
+      "path": "splits/color_test.txt",
+      "url": "https://huggingface.co/datasets/mohanty/PlantVillage/resolve/9e97599868962bd0079b8db4b7f1efa9185fa1e7/splits/color_test.txt",
+      "bytes": 1018650,
+      "sha256": "7a7257dcb5f9456feae6ae81248d29c28f45dc4cd41a00c13a5c5c198c5f2f8b"
+    }
+  ]
+}

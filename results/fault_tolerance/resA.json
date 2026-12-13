@@ -1,0 +1,20 @@
+{
+  "finished": true,
+  "step": 32,
+  "total_steps": 32,
+  "world_size": 1,
+  "device_type": "cpu",
+  "device_name": "cpu",
+  "wall_seconds": 23.86,
+  "images_per_second": 171.7,
+  "gpu_hours": 0.0,
+  "final_weights_sha256": "b354e081c82435dc91a744a93da0b34cfea9230043a50a6b92286d9c253c7025",
+  "best_val": {
+    "n": 3345,
+    "accuracy": 0.061584454409566516,
+    "macro_f1": 0.026081216087771773,
+    "epoch": 2,
+    "step": 32
+  },
+  "torch": "2.15.0+cu132"
+}
